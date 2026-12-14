@@ -76,7 +76,7 @@ npm run harness     # http://localhost:5173/dev/harness.html (fake sandbox to tr
 
 - **Logo:** `src/ui/assets/logo.png` (96 px, shown at 24 px in the header). The original artwork and the 128 px Community icon are in `assets/`. Run `npm run build` after changing it.
 - **Brand colour:** `#0C4B29`. Set by `--accent`, `--accent-hover` and `--accent-text` at the top of `src/ui/styles.css`, with lighter values under `:root.figma-dark` for Figma's dark theme.
-- **Publishing to the Community:** the `id` in `src/manifest.json` is a placeholder. Figma assigns the real ID when you publish (or through **Plugins → Development → New plugin…**). Put that ID in `src/manifest.json`, run `npm run build`, and publish from `release/manifest.json`. Use `assets/icon-128.png` as the icon.
+- **Publishing to the Community:** the `id` in `src/manifest.json` (`1714213035725964639`) is the ID Figma assigned to this plugin. Keep it: every update is published to the same ID. After a change, run `npm run build` and publish from `release/manifest.json`. Use `assets/icon-128.png` as the icon.
 - **Name:** `name` in `src/manifest.json` and the title in `src/ui/app.tsx` / `src/code.ts`.
 - **Layout:** `src/code.ts` is the Figma sandbox (selection, `exportAsync`). Everything else runs in the UI iframe: `src/ui/exporters.ts` (pipelines), `src/ui/encoders/` (GIF, animated WebP container, PDF, video frame reader), `src/ui/worker/` (GIF worker, with a main-thread fallback).
 - **Dependencies:** gifenc, pdf-lib, fflate, preact. All MIT.
