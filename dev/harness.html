@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Trend Export – dev harness</title>
+    <style>
+      body {
+        margin: 0;
+        font: 12px/1.5 system-ui, sans-serif;
+        display: flex;
+        gap: 16px;
+        padding: 16px;
+        background: #e9e9e9;
+        color: #222;
+      }
+      #frame-wrap {
+        flex: none;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fff;
+        height: 640px;
+      }
+      iframe {
+        border: 0;
+        width: 380px;
+        height: 640px;
+        display: block;
+      }
+      #side {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .box {
+        background: #fff;
+        border-radius: 8px;
+        padding: 12px;
+      }
+      .box h3 {
+        margin: 0 0 8px;
+        font-size: 12px;
+      }
+      button {
+        margin: 0 6px 6px 0;
+      }
+      #results {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .res {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        border-top: 1px solid #eee;
+        padding-top: 8px;
+      }
+      .res img {
+        max-width: 120px;
+        max-height: 90px;
+        background: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 12px 12px;
+      }
+      .ok {
+        color: #0a7d3c;
+      }
+      .bad {
+        color: #c02;
+      }
+      #log {
+        font-family: ui-monospace, monospace;
+        font-size: 11px;
+        max-height: 160px;
+        overflow: auto;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="frame-wrap"><iframe id="ui" src="/release/ui.html"></iframe></div>
+    <div id="side">
+      <div class="box">
+        <h3>Fake selection</h3>
+        <button data-sel="frames">5 layers + animated frame</button>
+        <button data-sel="one">1 layer</button>
+        <button data-sel="anim">Animated frame only</button>
+        <button data-sel="none">Nothing</button>
+        <div>
+          <label><input type="checkbox" id="motion" checked /> Motion API available</label>
+          <label><input type="checkbox" id="webm-fail" /> WEBM export fails</label>
+          <label><input type="checkbox" id="dark" /> Dark theme</label>
+        </div>
+      </div>
+      <div class="box">
+        <h3>Exports</h3>
+        <div id="results"></div>
+      </div>
+      <div class="box">
+        <h3>Sandbox log</h3>
+        <div id="log"></div>
+      </div>
+    </div>
+    <script src="/dev/harness.js"></script>
+  </body>
+</html>

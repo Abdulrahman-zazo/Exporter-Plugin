@@ -1,0 +1,26 @@
+{
+  "name": "trend-export",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Figma plugin: export the selection as GIF, WebP and PDF",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.sandbox.json --noEmit",
+    "test": "node tests/run.mjs",
+    "harness": "node dev/serve.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "gifenc": "^1.0.3",
+    "pdf-lib": "^1.17.1",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.143.0",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+.tmp-tests/
+
+# Build output of the dev harness (npm run build regenerates it)
+dev/harness.js
+
+# Internal working notes
+PLAN.md
+
+# release/ is committed on purpose: teammates can import release/manifest.json
+# straight from a download, without installing Node.
